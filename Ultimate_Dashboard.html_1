@@ -1,0 +1,134 @@
+
+<html>
+<head>
+<title>Ultimate Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background:#eef2f7;
+    margin:0;
+}
+
+.header {
+    background:#0A84FF;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.container { width:90%; margin:auto; }
+
+.kpi-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    margin:20px 0;
+}
+
+.kpi {
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.controls {
+    margin:20px 0;
+    text-align:center;
+}
+
+.chart-box {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.dark {
+    background:#1e1e1e;
+    color:white;
+}
+
+</style>
+
+<script>
+
+var data = {"BASITH RAMAPURAM GSR": {"dates": ["2026-04-02", "2026-04-10", "2026-04-11", "2026-04-13", "2026-04-15", "2026-04-20", "2026-04-21", "2026-04-23"], "amount": [1055000.0, 200000.0, 1380000.0, 345000.0, 260000.0, 300000.0, 1535000.0, 400000.0], "kw": [25, 3, 21, 8, 5, 5, 23, 6]}, "RIZWAN GSR": {"dates": ["2026-04-02", "2026-04-04", "2026-04-06", "2026-04-07", "2026-04-10", "2026-04-13", "2026-04-16", "2026-04-20", "2026-04-21", "2026-04-23", "2026-04-24"], "amount": [620000.0, 300000.0, 300000.0, 608000.0, 360000.0, 518000.0, 305000.0, 725000.0, 210000.0, 293000.0, 328000.0], "kw": [10, 5, 5, 10, 8, 8, 5, 11, 5, 5, 5]}, "ASHIQ KSD GSR": {"dates": ["2026-04-08", "2026-04-14", "2026-04-17", "2026-04-22"], "amount": [1570000.0, 245000.0, 1150000.0, 310000.0], "kw": [28, 5, 30, 5]}, "SHAMEEM GSR": {"dates": ["2026-04-08", "2026-04-20", "2026-04-23", "2026-04-24"], "amount": [675000.0, 630000.0, 210000.0, 555000.0], "kw": [11, 15, 3, 8]}, "ANWAR THODUPUZHA GSR": {"dates": ["2026-04-14", "2026-04-20", "2026-04-22", "2026-04-23"], "amount": [417000.0, 675000.0, 415000.0, 510000.0], "kw": [6, 9, 6, 8]}, "SAHEER ANAS VP GSR": {"dates": ["2026-04-06", "2026-04-07", "2026-04-10", "2026-04-13", "2026-04-18"], "amount": [200000.0, 300000.0, 300000.0, 310000.0, 788000.0], "kw": [3, 5, 5, 5, 13]}, "BASHEER MANNARKKAD": {"dates": ["2026-04-04", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-13"], "amount": [616000.0, 200000.0, 200000.0, 305000.0, 305000.0, 215000.0], "kw": [9, 3, 3, 5, 5, 3]}, "KUNHIMOHAMMED GSR": {"dates": ["2026-04-13", "2026-04-14", "2026-04-22"], "amount": [1180000.0, 320000.0, 340000.0], "kw": [30, 5, 5]}, "FASIL GSR": {"dates": ["2026-04-06", "2026-04-09", "2026-04-13", "2026-04-17", "2026-04-21"], "amount": [405000.0, 300000.0, 255000.0, 310000.0, 310000.0], "kw": [6, 5, 5, 5, 5]}, "HARISH GSR": {"dates": ["2026-04-09", "2026-04-20", "2026-04-23", "2026-04-24"], "amount": [200000.0, 310000.0, 435000.0, 520000.0], "kw": [3, 5, 6, 8]}, "LUBNA GSR": {"dates": ["2026-04-14", "2026-04-17", "2026-04-21", "2026-04-22"], "amount": [230000.0, 302000.0, 335000.0, 295000.0], "kw": [3, 5, 5, 5]}, "SALAM MOULAVI GSR": {"dates": ["2026-04-04", "2026-04-08"], "amount": [240000.0, 805000.0], "kw": [4, 15]}, "ABU GSR FR": {"dates": ["2026-04-14", "2026-04-16"], "amount": [310000.0, 640000.0], "kw": [5, 12]}, "ALI NIJAD GSR": {"dates": ["2026-04-07"], "amount": [865000.0], "kw": [20]}, "NAZAR GSR": {"dates": ["2026-04-10"], "amount": [840000.0], "kw": [10]}, "ASLAM GSR": {"dates": ["2026-04-13", "2026-04-20"], "amount": [410000.0, 300000.0], "kw": [4, 5]}, "ABDUL SALAM V GSR": {"dates": ["2026-04-11"], "amount": [665000.0], "kw": [13]}, "NAWAF GSR": {"dates": ["2026-04-11", "2026-04-13", "2026-04-24"], "amount": [210000.0, 205000.0, 197000.0], "kw": [3, 3, 3]}, "FAISAL V GSR": {"dates": ["2026-04-03", "2026-04-14", "2026-04-22"], "amount": [200000.0, 200000.0, 200000.0], "kw": [3, 3, 3]}, "ASKAR GSR": {"dates": ["2026-04-20", "2026-04-21"], "amount": [190000.0, 370000.0], "kw": [3, 8]}, "NAJMUDHEEN GSR": {"dates": ["2026-04-09", "2026-04-17"], "amount": [210000.0, 200000.0], "kw": [3, 3]}, "MUHAMMED ALI GSR": {"dates": ["2026-04-17"], "amount": [310000.0], "kw": [5]}, "ABU GSR": {"dates": ["2026-04-06"], "amount": [300000.0], "kw": [5]}, "MUJEEB MANJERI GSR": {"dates": ["2026-04-09"], "amount": [210000.0], "kw": [3]}};
+
+function updateChart() {
+    var p1 = document.getElementById("person1").value;
+    var p2 = document.getElementById("person2").value;
+
+    var traces = [];
+
+    if(p1 && data[p1]) {
+        traces.push({
+            x: data[p1].dates,
+            y: data[p1].amount,
+            mode: 'lines+markers',
+            name: p1
+        });
+    }
+
+    if(p2 && data[p2]) {
+        traces.push({
+            x: data[p2].dates,
+            y: data[p2].amount,
+            mode: 'lines+markers',
+            name: p2
+        });
+    }
+
+    Plotly.newPlot('chart', traces, {
+        title: "Sales Comparison",
+        xaxis: {title:"Date"},
+        yaxis: {title:"Revenue"}
+    });
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">🚀 Ultimate Sales Dashboard</div>
+
+<div class="container">
+
+<div class="kpi-container">
+
+<div class="kpi"><h4>Total Revenue</h4><p>₹ 35,267,000</p></div>
+<div class="kpi"><h4>Total KW</h4><p>608</p></div>
+<div class="kpi"><h4>Salespersons</h4><p>24</p></div>
+<div class="kpi"><h4>Top Performer</h4><p>BASITH RAMAPURAM GSR<br>₹ 5,475,000</p></div>
+
+</div>
+
+<div class="controls">
+<select id="person1" onchange="updateChart()">
+<option value="">Select Person 1</option>
+<option>BASITH RAMAPURAM GSR</option><option>RIZWAN GSR</option><option>ASHIQ KSD GSR</option><option>SHAMEEM GSR</option><option>ANWAR THODUPUZHA GSR</option><option>SAHEER ANAS VP GSR</option><option>BASHEER MANNARKKAD</option><option>KUNHIMOHAMMED GSR</option><option>FASIL GSR</option><option>HARISH GSR</option><option>LUBNA GSR</option><option>SALAM MOULAVI GSR</option><option>ABU GSR FR</option><option>ALI NIJAD GSR</option><option>NAZAR GSR</option><option>ASLAM GSR</option><option>ABDUL SALAM V GSR</option><option>NAWAF GSR</option><option>FAISAL V GSR</option><option>ASKAR GSR</option><option>NAJMUDHEEN GSR</option><option>MUHAMMED ALI GSR</option><option>ABU GSR</option><option>MUJEEB MANJERI GSR</option>
+</select>
+
+<select id="person2" onchange="updateChart()">
+<option value="">Compare With</option>
+<option>BASITH RAMAPURAM GSR</option><option>RIZWAN GSR</option><option>ASHIQ KSD GSR</option><option>SHAMEEM GSR</option><option>ANWAR THODUPUZHA GSR</option><option>SAHEER ANAS VP GSR</option><option>BASHEER MANNARKKAD</option><option>KUNHIMOHAMMED GSR</option><option>FASIL GSR</option><option>HARISH GSR</option><option>LUBNA GSR</option><option>SALAM MOULAVI GSR</option><option>ABU GSR FR</option><option>ALI NIJAD GSR</option><option>NAZAR GSR</option><option>ASLAM GSR</option><option>ABDUL SALAM V GSR</option><option>NAWAF GSR</option><option>FAISAL V GSR</option><option>ASKAR GSR</option><option>NAJMUDHEEN GSR</option><option>MUHAMMED ALI GSR</option><option>ABU GSR</option><option>MUJEEB MANJERI GSR</option>
+</select>
+
+<button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
+</div>
+
+<div class="chart-box">
+<div id="chart"></div>
+</div>
+
+</div>
+
+</body>
+</html>
